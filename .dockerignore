@@ -1,0 +1,7 @@
+static/data/cache/
+**/__pycache__/
+*.py[cod]
+*.pyo
+.env
+.venv/
+venv/

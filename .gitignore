@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.env
+.env.*
+!.env.example
+.venv/
+venv/
+static/data/cache/
+.pytest_cache/
+.mypy_cache/
+.DS_Store
