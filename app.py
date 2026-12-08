@@ -7,16 +7,21 @@ import sys
 from pathlib import Path
 
 from flask import Flask, jsonify, render_template, request, send_from_directory
+from werkzeug.middleware.proxy_fix import ProxyFix
 
 BASE = Path(__file__).resolve().parent
 DATA = BASE / "static" / "data"
+PREFIX = os.environ.get("PREFIX", "")
 
 app = Flask(__name__, template_folder="templates", static_folder="static")
+if PREFIX:
+    app.wsgi_app = ProxyFix(app.wsgi_app, x_prefix=1)
+    app.config["APPLICATION_ROOT"] = PREFIX
 
 
 @app.route("/")
 def index():
-    return render_template("index.html")
+    return render_template("index.html", BASE=request.script_root.rstrip("/"))
 
 
 @app.route("/data/<path:nama>")

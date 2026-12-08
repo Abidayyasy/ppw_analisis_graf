@@ -14,7 +14,7 @@ const fmt = (n) => Number(n || 0).toLocaleString("id-ID");
 const desimal = (n) => Number(n || 0).toFixed(4);
 
 async function muat(nama) {
-  if (!simpan[nama]) simpan[nama] = fetch("/data/" + nama).then((r) => {
+  if (!simpan[nama]) simpan[nama] = fetch(BASE + "/data/" + nama).then((r) => {
     if (!r.ok) throw new Error("Gagal memuat " + nama);
     return r.json();
   });
@@ -351,7 +351,7 @@ async function initTabel() {
     });
     root.insertAdjacentHTML("beforeend", '<div class="field"><input type="text" id="tabel-cari" placeholder="Saring…"></div>');
     el("tabel-cari").addEventListener("input", (e) => { keadaan.tabel.cari = e.target.value.toLowerCase(); tampilTabel(); });
-    el("unduh-tabel").addEventListener("click", () => { window.location.href = "/api/unduh/" + keadaan.tabel.mode; });
+    el("unduh-tabel").addEventListener("click", () => { window.location.href = BASE + "/api/unduh/" + keadaan.tabel.mode; });
     el("kepala-tabel").addEventListener("click", (e) => {
       const th = e.target.closest("th");
       if (!th || !th.dataset.kunci) return;
@@ -421,7 +421,7 @@ el("tombol-build").addEventListener("click", async () => {
   try {
     const fd = new FormData();
     fd.append("email", el("email-openalex").value);
-    const r = await fetch("/api/build", { method: "POST", body: fd });
+    const r = await fetch(BASE + "/api/build", { method: "POST", body: fd });
     const d = await r.json();
     if (!d.ok) throw new Error(d.error || "Gagal membangun data");
     Object.keys(simpan).forEach((k) => delete simpan[k]);
