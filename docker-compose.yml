@@ -1,0 +1,32 @@
+services:
+  kositasi:
+    build:
+      context: ./analisis_kositasi
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    environment:
+      TZ: Asia/Jakarta
+      PREFIX: /kositasi
+
+  pagerank:
+    build:
+      context: ./pagerank
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    environment:
+      TZ: Asia/Jakarta
+      PREFIX: /pagerank
+
+  nginx:
+    image: nginx:alpine
+    restart: unless-stopped
+    ports:
+      - "${PUBLIC_PORT:-8766}:80"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./portal:/usr/share/nginx/html:ro
+    depends_on:
+      - kositasi
+      - pagerank
+    environment:
+      TZ: Asia/Jakarta

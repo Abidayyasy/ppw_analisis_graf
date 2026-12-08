@@ -5,7 +5,7 @@ __pycache__/
 !.env.example
 .venv/
 venv/
-static/data/cache/
+**/static/data/cache/
 .pytest_cache/
 .mypy_cache/
 .DS_Store
